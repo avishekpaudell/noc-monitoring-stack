@@ -1,15 +1,15 @@
 zabbix_export:
   version: '7.0'
   host_groups:
-    - uuid: dc579cd7a1a34222933f24f52a68bcd8
-      name: 'Linux servers'
+    - uuid: 7757932abc0441189a96faa99092bb12
+      name: 'Network devices'
   hosts:
     - host: Cisco-CSR1000v
       name: Cisco-CSR1000v
       templates:
         - name: 'Cisco IOS by SNMP'
       groups:
-        - name: 'Linux servers'
+        - name: 'Network devices'
       interfaces:
         - type: SNMP
           ip: 192.168.238.132
