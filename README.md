@@ -37,28 +37,28 @@ graph LR
 ## Screenshots
 
 ### Network topology
-![Network topology map](dashboard/network-topology-map.png)
+![Network topology map](Dashbords/network-topology-map.png)
 
 ### Cisco CSR1000v
-![Cisco CSR1000v dashboard](dashboard/cisco-csr1000v-dashboard.png)
+![Cisco CSR1000v dashboard](Dashbords/cisco-csr1000v-dashboard.png)
 
 ### Web scenario performance
 This capture shows HTTP 301, taken before the scenario was set to follow redirects.
 
-![Web scenario performance](dashboard/web-scenario-performance.png)
+![Web scenario performance](Dashbords/web-scenario-performance.png)
 
 ### Zabbix server
-![Zabbix server dashboard](dashboard/zabbix-server-dashboard.png)
+![Zabbix server dashboard](Dashbords/zabbix-server-dashboard.png)
 
 ### Windows client
-![Windows client dashboard](dashboard/windows-client-dashboard.png)
+![Windows client dashboard](Dashbords/windows-client-dashboard.png)
 
 ## Repository structure
 
 ```
-├── configs/       Cisco CLI commands and modem SNMP steps
-├── dashboards/    Screenshots
-├── templates/     Zabbix 7.0 host exports
+├── Configs/       Cisco CLI commands and modem SNMP steps
+├── Dashboards/    Screenshots
+├── Templates/     Zabbix 7.0 host exports
 └── README.md
 ```
 
