@@ -4,7 +4,7 @@ A small Network Operations Center (NOC) lab that monitors virtual and physical d
 
 ## Architecture
 
-![Network topology map](Dashboards/network-topology-map.png)
+![Network topology map](Dashbords/network-topology-map.png)
 
 ```
  Zabbix Server ──┐
@@ -47,33 +47,33 @@ The Cisco CSR1000v was restarted during the lab, and Zabbix handled it as follow
 ## Screenshots
 
 ### Network topology
-![Network topology map](Dashboards/network-topology-map.png)
+![Network topology map](Dashbords/network-topology-map.png)
 
 ### Router availability (Cisco CSR1000v)
 ICMP ping and interface status for the CSR1000v, CPU utilization, and the resolved restart problem.
 
-![Cisco CSR1000v dashboard](Dashboards/cisco-csr1000v-dashboard.png)
+![Cisco CSR1000v dashboard](Dashbords/cisco-csr1000v-dashboard.png)
 
 ### Web scenario performance
 Response time, download speed and HTTP status for the web scenario. This capture shows HTTP 301, taken before the scenario was set to follow redirects.
 
-![Web scenario performance](Dashboards/web-scenario-performance.png)
+![Web scenario performance](Dashbords/web-scenario-performance.png)
 
 ### Zabbix server
 Filesystem usage for `/`, `/boot` and `/home`, with the low-space triggers at 80% and 90%.
 
-![Zabbix server dashboard](Dashboards/zabbix-server-dashboard.png)
+![Zabbix server dashboard](Dashbords/zabbix-server-dashboard.png)
 
 ### Windows client
 Disk usage for C:, D: and E:. At the time of capture, C: was about 95.7% used, above the 90% critical trigger threshold.
 
-![Windows client dashboard](Dashboards/windows-client-dashboard.png)
+![Windows client dashboard](Dashbords/windows-client-dashboard.png)
 
 ## Repository structure
 
 ```
 ├── Configs/        Cisco CLI commands and modem SNMP steps
-├── Dashboards/     Screenshots
+├── Dashbords/     Screenshots
 ├── Templates/      Zabbix 7.0 host exports
 └── README.md
 ```
