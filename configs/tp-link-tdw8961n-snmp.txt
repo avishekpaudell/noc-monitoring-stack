@@ -1,23 +1,24 @@
 # ==============================================================================
 # TP-Link TD-W8961N - SNMP Agent Configuration Guide
 # ==============================================================================
-# This document outlines the Web GUI configuration required to integrate the 
-# physical edge modem into the Zabbix monitoring environment.
+# Web GUI steps to add the physical edge modem to the Zabbix monitoring lab.
 
-Step 1: Access the Web Interface
-- Navigate to the default gateway IP (usually 192.168.1.1) in a web browser.
-- Authenticate with administrator credentials.
+Step 1: Access the web interface
+- Open the default gateway IP (usually 192.168.1.1) in a web browser.
+- Log in with the administrator account.
 
-Step 2: Locate SNMP Settings
-- Navigate to the 'Management' tab or 'Access Management' section.
-- Select the 'SNMP' or 'SNMP Agent' submenu.
+Step 2: Locate the SNMP settings
+- Go to the 'Management' or 'Access Management' section.
+- Open the 'SNMP' or 'SNMP Agent' submenu.
 
-Step 3: Apply Monitoring Parameters
-- SNMP: Activated (or Enabled)
-- Get Community: public (This is used by Zabbix for Read-Only polling)
-- Set Community: public (Write access - not utilized by Zabbix basic templates)
-- Trap Host: 0.0.0.0 (Disabled, as Zabbix will actively poll the device)
+Step 3: Apply the monitoring settings
+- SNMP: Enabled
+- Get Community: <SNMP_COMMUNITY>  (read-only; Zabbix uses this to poll the modem)
+- Set Community: use a different, non-default value. Write access is not used
+  by Zabbix, so do not reuse the Get community or leave "public".
+- Trap Host: 0.0.0.0 (disabled, because Zabbix polls the device actively)
 
-Step 4: Save & Apply
-- Save the configuration. 
-- In Zabbix, attach the "Generic by SNMP" or "Interfaces by SNMP" template to this host's IP.
+Step 4: Save and apply
+- Save the configuration.
+- In Zabbix, attach the "TP-LINK by SNMP" template (or "Generic by SNMP" /
+  "Interfaces by SNMP") to the host and set the {$SNMP_COMMUNITY} macro.
