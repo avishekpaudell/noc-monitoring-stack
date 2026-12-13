@@ -1,15 +1,15 @@
 zabbix_export:
   version: '7.0'
   host_groups:
-    - uuid: f2481361f99448eea617b7b1d4765566
-      name: 'Discovered hosts'
+    - uuid: 7757932abc0441189a96faa99092bb12
+      name: 'Network devices'
   hosts:
     - host: 'TP-LINK MODEM'
       name: 'TP-LINK MODEM'
       templates:
         - name: 'TP-LINK by SNMP'
       groups:
-        - name: 'Discovered hosts'
+        - name: 'Network devices'
       interfaces:
         - type: SNMP
           ip: 192.168.1.1
@@ -23,5 +23,5 @@ zabbix_export:
           steps:
             - name: 'Load Homepage'
               url: 'https://google.com'
-              follow_redirects: 'NO'
+              follow_redirects: 'YES'
       inventory_mode: DISABLED
