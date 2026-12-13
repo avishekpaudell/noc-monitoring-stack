@@ -24,9 +24,6 @@ zabbix_export:
               priority: INFO
       inventory:
         name: zabbix-server
-        os: 'Linux version 6.8.0-117-generic (buildd@lcy02-amd64-102) (x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU l'
-        location_lat: '56.97612'
-        location_lon: '24.16553'
       inventory_mode: AUTOMATIC
   triggers:
     - expression: 'min(/Zabbix server/system.cpu.util,2)>=90'
