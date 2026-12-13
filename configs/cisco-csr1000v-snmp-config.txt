@@ -18,7 +18,7 @@ interface GigabitEthernet1
 snmp-server community public RO
 
 ! 4. Add Inventory Information (Optional but recommended for Zabbix Geomap)
-snmp-server location Mashhad, Iran
+snmp-server location Bhaktapur, Nepal
 snmp-server contact Admin NOC
 
 ! 5. Save the configuration to NVRAM
