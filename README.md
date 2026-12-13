@@ -1,19 +1,20 @@
 # NOC Monitoring Stack: Zabbix Home Lab
 
-A small Network Operations Center (NOC) lab that monitors virtual and physical devices with Zabbix 7.0, and sends alerts to Bale Messenger.
+A small Network Operations Center (NOC) lab that monitors virtual and physical devices with Zabbix 7.0 and sends alerts to Bale Messenger.
 
 ## Architecture
 
-```mermaid
-graph LR
-  Z[Zabbix 7.0 Server<br/>Ubuntu on VMware] --- V((VMware NAT))
-  D[Zabbix Database] --- V
-  C[Cisco CSR1000v] --- V
-  W[Windows 11 Client] --- V
-  W --- T[TP-Link TD-W8961N]
-  T --- I((Internet))
-  Z -. Webhook .-> B[Bale Messenger]
+![Network topology map](Dashboards/network-topology-map.png)
+
 ```
+ Zabbix Server ──┐
+                 │
+ Zabbix Database ┼── VMware (NAT) ── Cisco CSR1000v
+                 │         │
+                 └─────────┴── Windows 11 client ── TP-Link ADSL2+ modem ── Internet
+```
+
+The Zabbix server and database host run as Ubuntu virtual machines in VMware. The CSR1000v is polled over SNMPv2c, the physical TP-Link modem is polled over SNMPv2c, and the Linux and Windows hosts report through the Zabbix agent.
 
 ## Components
 
@@ -34,38 +35,53 @@ graph LR
 - **Housekeeping:** limits raw history while keeping long-term trends
 - **Maintenance windows:** suppress alerts during planned work
 
+## Incident example: router restart
+
+The Cisco CSR1000v was restarted during the lab, and Zabbix handled it as follows:
+
+1. **Detection:** the trigger *"Cisco IOS: Cisco-CSR1000v has been restarted (uptime < 10m)"* fired at 09:57 PM.
+2. **Investigation:** the ICMP ping and Gi1 operational status graph on the dashboard showed the router's state during the event.
+3. **Recovery:** once uptime passed 10 minutes, the problem moved to RESOLVED at 10:06 PM, after 8m 33s.
+4. **Verification:** the router's ICMP ping and interface status returned to normal on the dashboard.
+
 ## Screenshots
 
 ### Network topology
-![Network topology map](Dashbords/network-topology-map.png)
+![Network topology map](Dashboards/network-topology-map.png)
 
-### Cisco CSR1000v
-![Cisco CSR1000v dashboard](Dashbords/cisco-csr1000v-dashboard.png)
+### Router availability (Cisco CSR1000v)
+ICMP ping and interface status for the CSR1000v, CPU utilization, and the resolved restart problem.
+
+![Cisco CSR1000v dashboard](Dashboards/cisco-csr1000v-dashboard.png)
 
 ### Web scenario performance
-This capture shows HTTP 301, taken before the scenario was set to follow redirects.
+Response time, download speed and HTTP status for the web scenario. This capture shows HTTP 301, taken before the scenario was set to follow redirects.
 
-![Web scenario performance](Dashbords/web-scenario-performance.png)
+![Web scenario performance](Dashboards/web-scenario-performance.png)
 
 ### Zabbix server
-![Zabbix server dashboard](Dashbords/zabbix-server-dashboard.png)
+Filesystem usage for `/`, `/boot` and `/home`, with the low-space triggers at 80% and 90%.
+
+![Zabbix server dashboard](Dashboards/zabbix-server-dashboard.png)
 
 ### Windows client
-![Windows client dashboard](Dashbords/windows-client-dashboard.png)
+Disk usage for C:, D: and E:. At the time of capture, C: was about 95.7% used, above the 90% critical trigger threshold.
+
+![Windows client dashboard](Dashboards/windows-client-dashboard.png)
 
 ## Repository structure
 
 ```
-├── Configs/       Cisco CLI commands and modem SNMP steps
-├── Dashboards/    Screenshots
-├── Templates/     Zabbix 7.0 host exports
+├── Configs/        Cisco CLI commands and modem SNMP steps
+├── Dashboards/     Screenshots
+├── Templates/      Zabbix 7.0 host exports
 └── README.md
 ```
 
 ## Getting started
 
-1. Apply the settings in `configs/`, replacing `<SNMP_COMMUNITY>` with your own string.
-2. In Zabbix, go to **Data collection > Hosts > Import** and import the YAML files from `templates/`.
+1. Apply the settings in `Configs/`, replacing `<SNMP_COMMUNITY>` with your own string.
+2. In Zabbix, go to **Data collection > Hosts > Import** and import the YAML files from `Templates/`.
 3. Set the `{$SNMP_COMMUNITY}` macro and update the IP addresses to match your network.
 4. Check **Monitoring > Latest data** to confirm values are arriving.
 
