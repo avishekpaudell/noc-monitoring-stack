@@ -37,21 +37,21 @@ graph LR
 ## Screenshots
 
 ### Network topology
-![Network topology map](dashboards/network-topology-map.png)
+![Network topology map](dashboard/network-topology-map.png)
 
 ### Cisco CSR1000v
-![Cisco CSR1000v dashboard](dashboards/cisco-csr1000v-dashboard.png)
+![Cisco CSR1000v dashboard](dashboard/cisco-csr1000v-dashboard.png)
 
 ### Web scenario performance
 This capture shows HTTP 301, taken before the scenario was set to follow redirects.
 
-![Web scenario performance](dashboards/web-scenario-performance.png)
+![Web scenario performance](dashboard/web-scenario-performance.png)
 
 ### Zabbix server
-![Zabbix server dashboard](dashboards/zabbix-server-dashboard.png)
+![Zabbix server dashboard](dashboard/zabbix-server-dashboard.png)
 
 ### Windows client
-![Windows client dashboard](dashboards/windows-client-dashboard.png)
+![Windows client dashboard](dashboard/windows-client-dashboard.png)
 
 ## Repository structure
 
